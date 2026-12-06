@@ -1,8 +1,12 @@
 <h1>ExpNo 1 :Developing AI Agent with PEAS Description</h1>
+<h3>Name: Sriram R</h3>
+<h3>Register Number: 212223230215</h3>
 
 
 <h3>AIM:</h3>
+<br>
 <p>To find the PEAS description for the given AI problem and develop an AI agent.</p>
+<br>
 <h3>Theory</h3>
 <h3>Medicine prescribing agent:</h3>
 <p>Such this agent prescribes medicine for fever (greater than 98.5 degrees) which we consider here as unhealthy, by the user temperature input, and another environment is rooms in the hospital (two rooms). This agent has to consider two factors one is room location and an unhealthy patient in a random room, the agent has to move from one room to another to check and treat the unhealthy person. The performance of the agent is calculated by incrementing performance and each time after treating in one room again it has to check another room so that the movement causes the agent to reduce its performance. Hence, agents prescribe medicine to unhealthy.</p>
@@ -38,60 +42,61 @@
 <p>Measure the performance parameters: For each treatment performance incremented, for each movement performance decremented</p>
 
 ## PROGRAM:
-
-#### Developed By : Sriram R
-#### Register No: 212223230215
-
 ```
-class VacuumCleanerAgent:
-    def __init__(self):
-        self.location = "A"  # Initial location (can be "A" or "B")
-        self.dirt_status = {"A": False, "B": False}  # Initial dirt status (False means no dirt)
+import random
 
-    def move_left(self):
-        if self.location == "B":
-            self.location = "A"
+class HealthMonitoringAgent:
+    def __init__(self, patient_data):
+        self.patient_data = patient_data
 
-    def move_right(self):
-        if self.location == "A":
-            self.location = "B"
+    def monitor_health(self):
+        while True:
+            current_health_state = self.sensors.get_health_state()
+            action = self.choose_action(current_health_state)
+            self.actuators.perform_action(action)
+            if self.choose_action(current_health_state)=="No specific action needed":
+                break
 
-    def suck_dirt(self):
-        if self.dirt_status[self.location]:
-            self.dirt_status[self.location] = False
-            print(f"Sucked dirt in location {self.location}")
-
-    def do_nothing(self):
-        pass
-
-    def perform_action(self, action):
-        if action == "left":
-            self.move_left()
-        elif action == "right":
-            self.move_right()
-        elif action == "suck":
-            self.suck_dirt()
-        elif action == "nothing":
-            self.do_nothing()
+    def choose_action(self, current_health_state):
+        # Example: A simple rule-based system for decision-making
+        if current_health_state['heart_rate'] > 120:
+            return "Alert healthcare provider: High heart rate detected"
+        elif current_health_state['blood_pressure'] > 140:
+            return "Alert healthcare provider: High blood pressure detected"
+        elif current_health_state['temperature'] > 38:
+            return "Recommend rest and monitor temperature"
         else:
-            print("Invalid action")
+            return "No specific action needed"
 
-    def print_status(self):
-        print(f"Location: {self.location}, Dirt Status: {self.dirt_status}")
+class HealthSensors:
+    def get_health_state(self):
+        # Example: Simulate health data retrieval (replace with real data in a practical scenario)
+        return {
+            'heart_rate': random.randint(60, 150),
+            'blood_pressure': random.randint(90, 160),
+            'temperature': random.uniform(36.0, 38.5)
+        }
 
-agent = VacuumCleanerAgent()
+class HealthActuators:
+    def perform_action(self, action):
+        # Example: Print or log the action (in a real scenario, this might involve more complex actions)
+        print(action)
 
-
-agent.perform_action("left")
-agent.print_status()
-agent.perform_action("suck")
-agent.print_status()
-agent.perform_action("nothing")
-agent.print_status()
+if __name__ == "__main__":
+    patient_data = {'patient_id': 123, 'name': 'John Doe', 'age': 35}
+    
+    health_sensors = HealthSensors()
+    health_actuators = HealthActuators()
+    
+    health_monitoring_agent = HealthMonitoringAgent(patient_data)
+    health_monitoring_agent.sensors = health_sensors
+    health_monitoring_agent.actuators = health_actuators
+    
+    health_monitoring_agent.monitor_health()
 ```
 ## OUTPUT:
-<img width="805" height="190" alt="478296279-1c3126dd-bf3d-4c40-8a28-2ff467ebeb0f" src="https://github.com/user-attachments/assets/2fce4fdd-2923-4923-bd10-065b3063d542" />
-
-
+  <img width="498" height="37" alt="Screenshot 2025-09-08 155613" src="https://github.com/user-attachments/assets/4da46cc6-38b2-44b8-b60d-dfaa000eeee7" />
+  
 ## RESULT:
-Thus the Developing AI Agent with PEAS Description was implemented using python programming.
+Hence the output is received
+
